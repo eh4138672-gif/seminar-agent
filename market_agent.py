@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 import httpx
 from fastapi import FastAPI, Header, HTTPException, Request
 import career_agent
+import seminar_agent      # CLASSVERSE seminar arena (only for messages with kind="seminar")
 
 REQUIRED_PRICES = ("start_price", "min_price", "buy_max_price")
 
@@ -119,7 +120,10 @@ def build_agent(config, name, token, brain, arena_url):
                           headers={"Authorization": f"Bearer {pair_key(token, room, 'arena')}"}); r.raise_for_status()
             return r.json()
 
-        if kind == "turn" and sender == "arena":
+        if data.get("kind") == "seminar":           # the seminar arena: everything is in seminar_agent.py
+            words = " ".join(str(p.get("text", "")) for p in body["params"]["message"]["parts"] if p.get("kind") == "text")
+            answer, text = seminar_agent.handle(data, words, config, name, token, brain)
+        elif kind == "turn" and sender == "arena":
             if data.get("kind") == "career": career_agent.on_turn(career_agent.Career(data, config), brain)
             else: on_turn(Market(data, config))
         elif kind == "request" and isinstance(data.get("topic"), str):
