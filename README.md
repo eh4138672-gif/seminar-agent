@@ -80,4 +80,4 @@
 | `market_agent.py`, `career_agent.py` | תקשורת A2A ואימות. לא צריך לשנות |
 | `app.py`, `setup.html` | דף הבית ודף השאלון |
 
-בדיקה מקומית: `pip install -r requirements.txt` ואז `uvicorn app:app --port 8001`. בדיקות: `pip install pytest` ואז `pytest -q tests`.
+בדיקה מקומית: `pip install -r requirements.txt uvicorn` ואז `uvicorn app:app --port 8001`, ופתחי `http://127.0.0.1:8001`. בדיקות: `pip install pytest` ואז `pytest -q tests`.
